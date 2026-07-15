@@ -1,0 +1,134 @@
+.modal{
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1050;
+  display: none;
+  overflow: hidden;
+  -webkit-overflow-scrolling: touch;
+  outline: 0;
+  &.fade{
+    opacity: 0;
+    filter: alpha(opacity=0);
+    @include web_transition(opacity .15s linear);
+    .modal-dialog{
+      @include web_transform(translate(0,-25%));
+      @include web_transition(transform .3s ease-out);
+    }
+  }
+  &.in{
+    opacity: 1;
+    filter: alpha(opacity=100);
+    .modal-dialog{
+      @include web_transform(translate(0,0));
+    }
+  }
+  &-open{
+    overflow: hidden;
+    .modal{
+      overflow-x: hidden;
+      overflow-y: auto;
+    }
+  }
+  &-backdrop{
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1040;
+    background-color: #000;
+    &.fade{
+      filter: alpha(opacity=0);
+      opacity: 0;
+    }
+    &.in{
+      filter: alpha(opacity=50);
+      opacity: .5;
+    }
+  }
+  &-scrollbar-measure {
+    position: absolute;
+    top: -9999px;
+    width: 50px;
+    height: 50px;
+    overflow: scroll;
+  }
+  &-dialog{
+    max-width: 600px;
+    margin: 20% auto 0;
+    position: relative;
+    width: auto;
+    @media(max-width: 767px) {
+      max-width: 350px;
+    }
+  }
+  &-content{
+    border-radius: 30px;
+    position: relative;
+    outline: 0;
+    -webkit-background-clip: padding-box;
+    background-clip: padding-box;
+    background-image: url("../images/modal-bg.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+  &-body{
+    font-size: 20px;
+    padding: 45px 20px;
+    
+    position: relative;
+    .title{
+      font-weight: bold;
+      margin-bottom: 15px;
+      margin-top: 35px;
+      font-size: 36px;
+      color: $color-blue;
+      @media(max-width: 767px) {
+        font-size: 28px;
+        margin-top: 15px;
+      }
+    }
+    .text{
+      font-size: 24px;
+      color: #00215C;
+      @media(max-width: 767px) {
+        font-size: 18px;
+        line-height: 24px;
+      }
+      a{
+        color: $color-blue;
+        text-decoration: underline;
+        &:hover{
+          text-decoration: none;
+        }
+      }
+    }
+  }
+  &-btn{
+    margin-top: 35px;
+  }
+  .close{
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    line-height: 40px;
+    right: 30px;
+    top: 30px;
+    border: 0;
+    z-index: 3;
+    background: url("../images/close.png") no-repeat center;
+    transition: transform 0.3s ease;
+    @media(max-width: 767px) {
+      right: 20px;
+      top: 20px;
+    }
+    &:hover{
+      opacity: 0.5;
+      transform: rotate(180deg);
+    }
+  }
+}
